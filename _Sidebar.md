@@ -1,2 +1,2 @@
 * [Home](https://github.com/prgazevedo/DLT_Masters)
-  * [Introduction](https://github.com/adriantanasa/prgazevedo/DLT_Masters/Introduction)
+  * [Introduction](https://github.com/prgazevedo/DLT_Masters/Introduction)
