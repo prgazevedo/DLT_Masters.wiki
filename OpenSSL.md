@@ -1,6 +1,6 @@
-#OpenSSL commands to setup public/private key pairs
+# OpenSSL commands to setup public/private key pairs
 
-- Generate public/private key pairs
+-  Generate public/private key pairs
 ``` 
 openssl genrsa -out key.pem 1024
 ```
@@ -23,7 +23,7 @@ q/QuEn8Z6dG1wzMn+5kCQCkks6XHVl3/kTUtcZ8b2pIZuWyPEMS22MlWl4XPrKqC
 /lF2zgpkTGMrb7hRrhpmcKwcMKQejaMeh7QDTT4Sh0M=
 -----END RSA PRIVATE KEY-----
 ```
-It is possible to use openssl to view the data inside **key.pem**:
+-  It is possible to use openssl to view the data inside **key.pem**:
 
 ``` 
 openssl rsa -in key.pem -text -noout
