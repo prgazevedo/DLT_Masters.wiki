@@ -133,5 +133,6 @@ yBKx3bIk58a8vYB9j6zzPAVDLYMBaAutG8KxYWRFJ4xlkG/ecXCf0gggf9jr0yP1
 ```
 
 ## Sources
--  https://www.keycdn.com/blog/openssl-tutorial
--  https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file
+-  https://www.keycdn.com/blog/openssl-tutorial - automatic!
+-  https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file - automatic!
+-  https://security.stackexchange.com/questions/92593/why-is-there-a-des-ede3-cbc-in-my-rsa-private-key - automatic!
