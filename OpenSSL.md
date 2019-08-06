@@ -105,6 +105,32 @@ L0JWar3Kb6b16p2JhuqbkZmzw17lNz517pRK+wxX3cdqviSSCGO9pYlyFhxaQd7A
 ```
 openssl rsa -in key.pem -des3 -out enc-key.pem
 ```
+- This will encrypt the private key with Triple DES (runs DES 3 times since DES can be easily broken): https://en.wikipedia.org/wiki/Triple_DES
+An alternative is to use AES128:
+```
+openssl rsa -in key.pem -aes128 -out enc-key_aes128.pem
+```
+Which will give the following:
+```
+-----BEGIN RSA PRIVATE KEY-----
+Proc-Type: 4,ENCRYPTED
+DEK-Info: AES-128-CBC,48FD4407D6C52257472D17F6DBFCACA4
+
+bQfYLgnla19Lq2moNKvamg68K3g9u1n6PPZAOJkMaT2apQku6KlHwOOlgN26v9NI
+PFOY2dptDhBnTFZ6lNIGtwXDbjIIiuyV8fYPk7O3SS5m0eEhG//6pxV7Lcjq8ggn
+6bccAEh22uCqxIzzOPytT4aOSZ9CGttbFL/nZWqHjpr8c6IJc1V3YxclWzMiURHh
+5lTEC/Us7rsrZSA93NBKONa1SU6aOALp6CZENuIMJfoB3VhTizd+qoX/Ku8uXOLm
+5x/EsduRG8hAJjooL+xoBnbUfw92qDuFXqwKdgzqw1NK4D9t+sCLfL7Pl3XSSnWU
+kIdk9DzxZBpwTxpsIu4iAmCN6vRkAch4+m9xzdPzIEyNb2OEh5KbnHCKYdtyJvch
+mDUmBjfwAf7UZN/HDc2wQA/rvLM1G36xPwvpkbQrPyC6rgkeLpsmbjIwqS6c1J9d
+mFfrAkAexKvCtJuXTTKlUu1xbi6D0CbB8s8eufTratk/vMVDRwgGo+0szGn3gT6m
+uwdZ0Wrab2wkqR6kmJGmatkiKURRQhPVJ0FPvCOt7zxMqqtVX2SMpRpe8JvaOe/R
+XVg110spxsMORBToDa5/SpcSpTn2NboNTYRALJ58UZBF7HHJGgfitJWYPkdIiF5h
+50bAK8eTNt/1OzM3L111LfJRLBMtwqhMXzZ9wnyOZxEn/9lXt7wAUaNLhsStrxWq
+f0IOxSskq3nW6EZAu7uOYqdnSGG32HngfHo5+YitKzeN0cgNhRi88ohh91/MQOvy
+yBKx3bIk58a8vYB9j6zzPAVDLYMBaAutG8KxYWRFJ4xlkG/ecXCf0gggf9jr0yP1
+-----END RSA PRIVATE KEY-----
+```
 
 ## Sources
 -  https://www.keycdn.com/blog/openssl-tutorial
