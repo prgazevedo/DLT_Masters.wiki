@@ -131,7 +131,43 @@ f0IOxSskq3nW6EZAu7uOYqdnSGG32HngfHo5+YitKzeN0cgNhRi88ohh91/MQOvy
 yBKx3bIk58a8vYB9j6zzPAVDLYMBaAutG8KxYWRFJ4xlkG/ecXCf0gggf9jr0yP1
 -----END RSA PRIVATE KEY-----
 ```
-
+-  Now we are ready to encrypt the text file *plain.txt*
+```
+openssl pkeyutl -encrypt -in plain.txt -inkey key.pem -out encrypted_plain.txt
+```
+- which is a binary file. To make the hex dump of the first 128 bytes is:
+```
+hexdump -C -n128 encrypted_plain.txt
+```
+- Which outputs:
+```
+00000000  97 84 19 99 7e 72 b5 a4  1b a8 8f 6a 3c e9 c4 92  |....~r.....j<...|
+00000010  98 e2 ba e5 0f b5 c0 b6  53 ec 9c 6c 68 35 03 57  |........S..lh5.W|
+00000020  9b 0f 1c 02 94 d7 2c 37  90 3f 68 be 94 f8 1f 01  |......,7.?h.....|
+00000030  93 34 61 88 42 98 ca 72  02 c0 ff 70 2a 12 18 3b  |.4a.B..r...p*..;|
+00000040  1e 8c 5a 60 a4 a8 d2 f9  da d0 b1 71 49 c6 c5 a6  |..Z`.......qI...|
+00000050  fd e2 22 67 5c 85 92 fd  43 10 21 58 77 94 17 b1  |.."g\...C.!Xw...|
+00000060  a9 4c a9 1c bb db 59 cb  67 bc 9f d2 a6 84 b0 dc  |.L....Y.g.......|
+00000070  63 fa 64 51 ca 25 be 56  de 12 f3 66 ae 97 64 80  |c.dQ.%.V...f..d.|
+00000080
+```
+- To decrypt we use the mirror command with: *-decrypt* and change the -in <file_name> -out <file_name>
+```
+openssl pkeyutl -decrypt -in encrypted_plain.txt -inkey key.pem -out decrypted_plain.txt
+```
+- Which outputs:
+```
+00000000  48 65 6c 6c 6f 20 57 6f  72 6c 64 21 0a           |Hello World!.|
+0000000d
+```
+---
+## Result Files
+-  [plain.text] https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/plain.txt
+-  [enc-key.pem] https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/enc-key.pem
+-  [enc-key_AES128.pem] https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/enc-key_AES128.pem
+-  [key.pem] https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/key.pem
+-  [pub-key.pem] https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/pub-key.pem
+---
 ## Sources
 -  [openssl-tutorial] (https://www.keycdn.com/blog/openssl-tutorial)
 -  [pem file] (https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file)
