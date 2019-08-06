@@ -167,6 +167,8 @@ openssl pkeyutl -decrypt -in encrypted_plain.txt -inkey key.pem -out decrypted_p
 -  [enc-key_AES128.pem] https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/enc-key_AES128.pem
 -  [key.pem] https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/key.pem
 -  [pub-key.pem] https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/pub-key.pem
+-  [encrypted_plain.txt] https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/encrypted_plain.txt
+-  [decrypted_plain.txt] https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/decrypted_plain.txt
 ---
 ## Sources
 -  [openssl-tutorial] (https://www.keycdn.com/blog/openssl-tutorial)
