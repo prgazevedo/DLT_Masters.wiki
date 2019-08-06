@@ -82,7 +82,12 @@ coefficient:
     1a:66:70:ac:1c:30:a4:1e:8d:a3:1e:87:b4:03:4d:
     3e:12:87:43
 ```
+- It is also possible to view a .pem file in ASN.1:
+```
+openssl asn1parse -in key.pem
+```
 - It is possible to generate the public key from the private key:
+
 ```
 openssl rsa -in key.pem -pubout -out pub-key.pem
 ```
@@ -95,5 +100,12 @@ L0JWar3Kb6b16p2JhuqbkZmzw17lNz517pRK+wxX3cdqviSSCGO9pYlyFhxaQd7A
 53YwwHhpcCioPD3uWwIDAQAB
 -----END PUBLIC KEY-----
 ```
+
+-  We now need to encode the private key 
+```
+openssl rsa -in key.pem -des3 -out enc-key.pem
+```
+
 ## Sources
 -  https://www.keycdn.com/blog/openssl-tutorial
+-  https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file
