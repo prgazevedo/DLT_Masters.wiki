@@ -1,5 +1,84 @@
 #OpenSSL commands to setup public/private key pairs
 
 - Generate public/private key pairs
+``` 
+openssl genrsa -out key.pem 1024
+```
+The generated file key.pem has the key pair encoded in base64 to cope with email limitations with sending binary data.
+The file is written as follows.
+``` 
+-----BEGIN RSA PRIVATE KEY-----
+MIICXAIBAAKBgQDEKj/eymZNW0qbgmpipBxv9twdB4NtviAPQBxA/sG2JcZY74bG
+OC/d6+Uk5zegmt77H59XXCyWF9jShtn53Zu57ATTL0JWar3Kb6b16p2JhuqbkZmz
+w17lNz517pRK+wxX3cdqviSSCGO9pYlyFhxaQd7A53YwwHhpcCioPD3uWwIDAQAB
+AoGAHNblSvjQr4DDaDd1MolUEPXnCHGJVgIErplLThbmHcRR89NLKisqhmLe7lz7
+5aW/MIZGo85OU8avvsvKkhyNfzb+fZTYSHkpV68aBu/uGGgCK1oTz1fhyoaDN7bt
+gYQ0nwlZfN6/o9Jd8cPE3deaRYV0mdpCekBbcZvPrdlQfrECQQDtXU80gPUU2N2o
++NcBU+/GGzJKX0WT6MbaTkMl0BJFsX+NieyXlHT/9XxvjfTthZRxV0sDToar0sGD
+CiB5e6QDAkEA05DjrM2e1THtpB7a+TOyudw1U+XSLPyhc0pRLR1gwbuURNq6HMWO
+gymssX0Ug6QATUwzoT5QmRQ9iLRQNBi4yQJBAIx68/yL8gDDlPSDSaSEi90AjZQM
+rL4sPzxGo2EGsznCIk6feYIAn/o4zMutBW9p5n/p/QBZAkVA97xZSvz7GwcCQC6f
+8L0Fd6qOXUvdDO78iLfTIuGBdYc6ia4pw6gIoGkxmKRv+7IZi6W2Snu3EA1O2E4w
+q/QuEn8Z6dG1wzMn+5kCQCkks6XHVl3/kTUtcZ8b2pIZuWyPEMS22MlWl4XPrKqC
+/lF2zgpkTGMrb7hRrhpmcKwcMKQejaMeh7QDTT4Sh0M=
+-----END RSA PRIVATE KEY-----
+```
+It is possible to use openssl to view the data inside **key.pem**:
 
-    openssl genrsa -out key.pem 1024
+``` 
+openssl rsa -in key.pem -text -noout
+``` 
+``` 
+Private-Key: (1024 bit)
+modulus:
+    00:c4:2a:3f:de:ca:66:4d:5b:4a:9b:82:6a:62:a4:
+    1c:6f:f6:dc:1d:07:83:6d:be:20:0f:40:1c:40:fe:
+    c1:b6:25:c6:58:ef:86:c6:38:2f:dd:eb:e5:24:e7:
+    37:a0:9a:de:fb:1f:9f:57:5c:2c:96:17:d8:d2:86:
+    d9:f9:dd:9b:b9:ec:04:d3:2f:42:56:6a:bd:ca:6f:
+    a6:f5:ea:9d:89:86:ea:9b:91:99:b3:c3:5e:e5:37:
+    3e:75:ee:94:4a:fb:0c:57:dd:c7:6a:be:24:92:08:
+    63:bd:a5:89:72:16:1c:5a:41:de:c0:e7:76:30:c0:
+    78:69:70:28:a8:3c:3d:ee:5b
+publicExponent: 65537 (0x10001)
+privateExponent:
+    1c:d6:e5:4a:f8:d0:af:80:c3:68:37:75:32:89:54:
+    10:f5:e7:08:71:89:56:02:04:ae:99:4b:4e:16:e6:
+    1d:c4:51:f3:d3:4b:2a:2b:2a:86:62:de:ee:5c:fb:
+    e5:a5:bf:30:86:46:a3:ce:4e:53:c6:af:be:cb:ca:
+    92:1c:8d:7f:36:fe:7d:94:d8:48:79:29:57:af:1a:
+    06:ef:ee:18:68:02:2b:5a:13:cf:57:e1:ca:86:83:
+    37:b6:ed:81:84:34:9f:09:59:7c:de:bf:a3:d2:5d:
+    f1:c3:c4:dd:d7:9a:45:85:74:99:da:42:7a:40:5b:
+    71:9b:cf:ad:d9:50:7e:b1
+prime1:
+    00:ed:5d:4f:34:80:f5:14:d8:dd:a8:f8:d7:01:53:
+    ef:c6:1b:32:4a:5f:45:93:e8:c6:da:4e:43:25:d0:
+    12:45:b1:7f:8d:89:ec:97:94:74:ff:f5:7c:6f:8d:
+    f4:ed:85:94:71:57:4b:03:4e:86:ab:d2:c1:83:0a:
+    20:79:7b:a4:03
+prime2:
+    00:d3:90:e3:ac:cd:9e:d5:31:ed:a4:1e:da:f9:33:
+    b2:b9:dc:35:53:e5:d2:2c:fc:a1:73:4a:51:2d:1d:
+    60:c1:bb:94:44:da:ba:1c:c5:8e:83:29:ac:b1:7d:
+    14:83:a4:00:4d:4c:33:a1:3e:50:99:14:3d:88:b4:
+    50:34:18:b8:c9
+exponent1:
+    00:8c:7a:f3:fc:8b:f2:00:c3:94:f4:83:49:a4:84:
+    8b:dd:00:8d:94:0c:ac:be:2c:3f:3c:46:a3:61:06:
+    b3:39:c2:22:4e:9f:79:82:00:9f:fa:38:cc:cb:ad:
+    05:6f:69:e6:7f:e9:fd:00:59:02:45:40:f7:bc:59:
+    4a:fc:fb:1b:07
+exponent2:
+    2e:9f:f0:bd:05:77:aa:8e:5d:4b:dd:0c:ee:fc:88:
+    b7:d3:22:e1:81:75:87:3a:89:ae:29:c3:a8:08:a0:
+    69:31:98:a4:6f:fb:b2:19:8b:a5:b6:4a:7b:b7:10:
+    0d:4e:d8:4e:30:ab:f4:2e:12:7f:19:e9:d1:b5:c3:
+    33:27:fb:99
+coefficient:
+    29:24:b3:a5:c7:56:5d:ff:91:35:2d:71:9f:1b:da:
+    92:19:b9:6c:8f:10:c4:b6:d8:c9:56:97:85:cf:ac:
+    aa:82:fe:51:76:ce:0a:64:4c:63:2b:6f:b8:51:ae:
+    1a:66:70:ac:1c:30:a4:1e:8d:a3:1e:87:b4:03:4d:
+    3e:12:87:43
+```
