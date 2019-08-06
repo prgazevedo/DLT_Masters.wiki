@@ -35,7 +35,7 @@ And the output is:
 00000070  da b6 22 75 a7 e6 e8 2f  9a c9 a3 9b ab 4c 86 23  |.."u.../.....L.#|
 00000080
 ```
-We can now check the sig file using the reverse command:
+-  We can now check the sig file using the reverse command:
 ```
 openssl pkeyutl -verify -sigfile pangram.sig -in pangram_digest.hash -inkey key.pem -pubin
 ```
@@ -47,3 +47,4 @@ Signature Verified Successfully
 ## Result files
 -  [pangram.txt] (https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/pangram.txt)
 -  [pangram_digest.hash]  (https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/pangram_digest.hash)
+-  [pangram.sig]  (https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/pangram.sig)
