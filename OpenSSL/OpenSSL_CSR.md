@@ -3,7 +3,7 @@
 In order for a subscriber to get an SSL certificate from a certificate authority it must request one via CSR (certificate signing request). A CSR includes a public key as well as some extra information that goes into the certificate when signed.
 ## CSR creation
 - We can use **openssl req** to generate PKCS#10 certificate request. It can additionally create self signed certificates for use as root CAs.
-Let's start by creating a new private key with modulus 2048 in order to fulfill the NIST recommendations (see : [Encoding Recommendations](https://github.com/prgazevedo/DLT_Masters/wiki/Enc_Sec_Rec)
+Let's start by creating a new private key with modulus 2048 in order to fulfill the NIST recommendations (see : [Encoding Recommendations](https://github.com/prgazevedo/DLT_Masters/wiki/Enc_Sec_Rec))
 ``` 
 openssl genrsa -out key_rsa_2048.pem 2048
 ``` 
@@ -36,8 +36,32 @@ o9xvl4NzIHXMDZ+M/jf49ao9ZZ6jnjk5zLGv5ZySA9kP1NL0eSPG/H1UMhS1h9bx
 gPU05zKpFQCOB/HImrRg20tYnvSqemqSNzaOUGFYKRLXdUFKHU+1+0C9w6cY8uvC
 p09pfFHdrDyOiv1TdbLKrMhahhT5fQILYN93PxLcHV0Psa3mlRBf
 -----END RSA PRIVATE KEY-----
+- The next step is to create the request CSR:
 ``` 
-or
+openssl req -new -key key_rsa_2048.pem -out csr_rsa_2048.pem
 ``` 
-openssl req -newkey rsa:2048 -keyout key_rsa_2048.pem
+Alternatively we can use a single line command
+``` 
+openssl req -newkey rsa:2048 -keyout key_rsa_2048.pem -out csr_rsa_2048.pem
+``` 
+For the CSR creation step we have to answer some identity questions:
+``` 
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) []:PT
+State or Province Name (full name) []:Lisbon
+Locality Name (eg, city) []:Lisbon
+Organization Name (eg, company) []:ISEG
+Organizational Unit Name (eg, section) []:Management Masters
+Common Name (eg, fully qualified host name) []:iseg.ulisboa.pt
+Email Address []:l52655@aln.iseg.ulisboa.pt
+
+Please enter the following 'extra' attributes
+to be sent with your certificate request
+A challenge password []:
 ``` 
