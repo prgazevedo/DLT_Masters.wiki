@@ -81,6 +81,7 @@ Exponent: 65537 (0x10001)
 openssl req -new -key key_rsa_2048.pem -out csr_rsa_2048.pem
 ``` 
 Alternatively we can use a single line command
+** note: ** if we use -nodes option indicates that the key shouldn’t be password protected.
 ``` 
 openssl req -newkey rsa:2048 -keyout key_rsa_2048.pem -out csr_rsa_2048.pem
 ``` 
