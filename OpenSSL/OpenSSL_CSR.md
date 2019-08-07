@@ -36,6 +36,7 @@ o9xvl4NzIHXMDZ+M/jf49ao9ZZ6jnjk5zLGv5ZySA9kP1NL0eSPG/H1UMhS1h9bx
 gPU05zKpFQCOB/HImrRg20tYnvSqemqSNzaOUGFYKRLXdUFKHU+1+0C9w6cY8uvC
 p09pfFHdrDyOiv1TdbLKrMhahhT5fQILYN93PxLcHV0Psa3mlRBf
 -----END RSA PRIVATE KEY-----
+``` 
 - The next step is to create the request CSR:
 ``` 
 openssl req -new -key key_rsa_2048.pem -out csr_rsa_2048.pem
@@ -52,7 +53,7 @@ What you are about to enter is what is called a Distinguished Name or a DN.
 There are quite a few fields but you can leave some blank
 For some fields there will be a default value,
 If you enter '.', the field will be left blank.
-
+-----
 Country Name (2 letter code) []:PT
 State or Province Name (full name) []:Lisbon
 Locality Name (eg, city) []:Lisbon
