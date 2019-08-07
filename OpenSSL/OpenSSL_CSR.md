@@ -37,6 +37,45 @@ gPU05zKpFQCOB/HImrRg20tYnvSqemqSNzaOUGFYKRLXdUFKHU+1+0C9w6cY8uvC
 p09pfFHdrDyOiv1TdbLKrMhahhT5fQILYN93PxLcHV0Psa3mlRBf
 -----END RSA PRIVATE KEY-----
 ``` 
+- As always we can get the public key from the private key data with:
+``` 
+openssl rsa -in key_rsa_2048.pem -pubout > key_rsa_2048.pub
+writing RSA key
+-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvO8pUTljzYb9BE09qzbv
+9jcQxuq5t3RusvYNAu0AHuI8/BT35KhZ7ByBgUGX7ATQK2Rz16JXR4hcY8ZeOCrN
+L47EGPQOoWZm5ct+3ED38RDBCHMWDD4jbBSJgngxy5SxIJGAqe3c5hXEyhDZGsyj
+Sj9dQRyofsiV0Lz8b4B6+Poe+ur6iHx8sehYqCTvEVWcpOoh2kHhaRGTna8yhPCu
+NxNCffxSj65p0Oqv6fCDy8tNzv+MY+8skzB6ntZJyyJ1B3qj0sg+eERYEL6CHQYZ
+dCMuDeK/NRTQwb9kUJpHgVFDj3nE94GAQE8XlT/0VN5o4p8gSfcVcDSxHNnsegVK
+RQIDAQAB
+-----END PUBLIC KEY-----
+``` 
+- It is also possible to view the pubkey details:
+``` 
+openssl rsa -noout -text -inform PEM -in key_rsa_2048.pub -pubin
+Public-Key: (2048 bit)
+Modulus:
+    00:bc:ef:29:51:39:63:cd:86:fd:04:4d:3d:ab:36:
+    ef:f6:37:10:c6:ea:b9:b7:74:6e:b2:f6:0d:02:ed:
+    00:1e:e2:3c:fc:14:f7:e4:a8:59:ec:1c:81:81:41:
+    97:ec:04:d0:2b:64:73:d7:a2:57:47:88:5c:63:c6:
+    5e:38:2a:cd:2f:8e:c4:18:f4:0e:a1:66:66:e5:cb:
+    7e:dc:40:f7:f1:10:c1:08:73:16:0c:3e:23:6c:14:
+    89:82:78:31:cb:94:b1:20:91:80:a9:ed:dc:e6:15:
+    c4:ca:10:d9:1a:cc:a3:4a:3f:5d:41:1c:a8:7e:c8:
+    95:d0:bc:fc:6f:80:7a:f8:fa:1e:fa:ea:fa:88:7c:
+    7c:b1:e8:58:a8:24:ef:11:55:9c:a4:ea:21:da:41:
+    e1:69:11:93:9d:af:32:84:f0:ae:37:13:42:7d:fc:
+    52:8f:ae:69:d0:ea:af:e9:f0:83:cb:cb:4d:ce:ff:
+    8c:63:ef:2c:93:30:7a:9e:d6:49:cb:22:75:07:7a:
+    a3:d2:c8:3e:78:44:58:10:be:82:1d:06:19:74:23:
+    2e:0d:e2:bf:35:14:d0:c1:bf:64:50:9a:47:81:51:
+    43:8f:79:c4:f7:81:80:40:4f:17:95:3f:f4:54:de:
+    68:e2:9f:20:49:f7:15:70:34:b1:1c:d9:ec:7a:05:
+    4a:45
+Exponent: 65537 (0x10001)
+``` 
 - The next step is to create the request CSR:
 ``` 
 openssl req -new -key key_rsa_2048.pem -out csr_rsa_2048.pem
