@@ -1,4 +1,24 @@
 # CSR - Certificate Signing Requests
+X.509 is the most used standard that defines the format of public key certificates. 
+X.509 certificates are used both for TLS/SSL (https), but also for electronic signatures. A X.509 certificate contains a public key and an identity (a hostname, an organization or an individual). The certificate can be either signed by a CA or self-signed. The latest version of X.509 digital certificate is v3 with this structure:
+
+*  Certificate
+*  Version
+*  Serial Number
+*  Algorithm ID
+*  Issuer
+*  Validity
+*  Not Before
+*  Not After
+*  Subject
+*  Subject public key info
+*  Issuer Unique Identifier (optional)
+*  Subject Unique Identifier (optional)
+*  Extensions (optional)
+*  ...
+*  Certificate Signature Algorithm
+*  Certificate Signature
+*  Extensions
 
 In order for a subscriber to get an SSL certificate from a certificate authority it must request one via CSR (certificate signing request). A CSR includes a public key as well as some extra information that goes into the certificate when signed.
 ## CSR creation
@@ -176,6 +196,150 @@ Certificate Request:
          21:ca:c6:f5:c1:72:3c:89:0a:48:a3:78:87:3e:7e:bc:3c:37:
          33:51:88:0b
 ``` 
+## Use of extended attributes.
+Introduced in version 3. A CA can use extensions to issue a certificate only for a specific purpose ( e.g only for http servers). Extensions can be critical or non-critical. Non-critical can be ignored, but critical must be enforced or the whole certificate must be rejected if the system does not implement a critical extension.
+
+In order to generate extended attributes for CSR using openssl we must use a config file iseg.conf as follows:
+```
+# OpenSSL configuration file for creating a CSR for a server certificate
+# Adapt at least the FQDN and ORGNAME lines, and then run
+# openssl req -new -config myserver.cnf -keyout myserver.key -out myserver.csr
+# on the command line.
+
+# the fully qualified server (or service) name
+FQDN = iseg.ulisboa.pt
+
+# the name of your organization
+# (see also https://www.switch.ch/pki/participants/)
+ORGNAME = ISEG
+
+# subjectAltName entries: to add DNS aliases to the CSR, delete
+# the '#' character in the ALTNAMES line, and change the subsequent
+# 'DNS:' entries accordingly. Please note: all DNS names must
+# resolve to the same IP address as the FQDN. DNS:$FQDN
+ALTNAMES =  DNS:$FQDN, DNS:www.iseg.ulisboa.pt
+
+# --- no modifications required below ---
+[ req ]
+default_bits = 2048
+default_md = sha256
+prompt = no
+encrypt_key = no
+distinguished_name = dn
+req_extensions = req_ext
+
+[ req_ext ]
+basicConstraints=CA:FALSE
+subjectAltName=@my_subject_alt_names
+subjectKeyIdentifier = hash
+
+[ dn ]
+C = CH
+O = $ORGNAME
+CN = $FQDN
+
+[ my_subject_alt_names  ]
+DNS.1 = *.iseg.ulisboa.pt
+DNS.2 = *.iseg.utl.ulisboa.pt
+```
+We can now use the following command to generate the CSR with the defined extensions
+```
+openssl req -new -out iseg_csr_rsa_2048.csr -config iseg.conf
+```
+The result is:
+```
+Generating a 2048 bit RSA private key
+................+++
+....+++
+writing new private key to stdout
+-----BEGIN PRIVATE KEY-----
+MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDAZJFtFDny0/z9
+mLcLLKGRHu4GGC4CiQ51afqSMXUwey6YvY7fc8uBN1/ubn7yCUd2P8reOwpdQovg
+AKdU5Ok+u2XIq7vIsZSpDF1jsYCU2eUYAfs3J1Pr4GNR+wAF0UwdI8vtMD1M4c4y
+S8nhVrJW0Aq/50/B/DQCX308YOnAahGJjEhkP8UQmZJkO3VGJvkQKUCRFOrFUp8v
++ZHZez5rAlGMh4aTrZagW9KOKXhgjRxeUOtcmsxDZZ3gSN5UcJUcFCLxnCVUbRzV
+VtqEB0Ve9gieiF0haxkz7A0jbJKPSQzBBMbJ8z21/3pLBx5Jjhnv8wKbXbBOGWhc
++9enyXD7AgMBAAECggEAdmQsnYwp0MUk1MWKNkUjs1LuNC/i+Epw7E3oFNh8ffX/
+iZx0dAskuwJhdS7nzXdqU1kUNMbuLM+Lla+xSOuIoMLe8qrDZs/oZFKokXWkY3Tm
+pmxps9nuqaMuWz9zFyFhjjj9/5qEzm/R3F+I/rLEEen6A3eLPBs/wgoS3fnhPja0
+XQbdF+ZG7DvopO4erF9uyhXyaqhcsfQW9Rq1ohU93MTHbkXkIwlC7OGbYXYMlWw7
+3r12tEHUhzakeQxR4ngjbam9juV/I+yMWJAJ6Wd2I9mNuDvEa8HQYoolcwMYKtdK
+P40k6brgGZnAMcVdhjST8/bNjLHcIP7YmkgzLeQ1CQKBgQD48LkIdtiGyNbEGIRw
+742wjHtyJBpukxRDPxtGyxnPpLwRQEAH/rC/Ky2SRR7BAoGBVSdBsmB/Tz0qEMX2
+CtcQl24erxRLttuSvpiIM2kqaHbuv46kSJzPteIECvJQ5IjiCU1UmFH5WnXcDZ3l
+CNih7qEpig5VF9ywZwYVxLn3pwKBgQDF2VE6KKHVoj5QyC1xnmKfFQ0j/xShI23h
+F0SqaFrek/uwUsvhoINBngTbAyMkbP07e5EcH6vQKYq2OR7vvBt4YefuQSCg4FSH
+coyQhttqSGqp9fht5s0bAVcApuzDXY1iTMXb5EbyBhJmzsP4Qq6wNh2nM9vAYKP8
+qx7tG8TmjQKBgA9qCGsHwNyHrxSxV/IOQz29VR96MNDL9qM7UxsNFGoRDzwaOFzG
+XndX2xiFgyP8Xbx+Y1HkE6mOZIEoTLmxbiOu3Li1qpINnob1mkhEtqxTj5m07sYp
+YNxTrM0HSH3NyNQGM22biOfhvA6GIVK/O3q7ZetGiyClu5qIpo3Ogp1dAoGAfA1a
+xOCdOFpWQEiDVe49YAnPB3b09GRGjRAN2ds8vrqC4XfIplwCcK4n1TsOWdSMozND
+NSMWk5q4grEmGKMVhlG9HsJvNu/xkEvenvAvu2BUoOS9NAu3JuucJaiEY6rQ74W7
+ubhUU4RDHXsfnRYSeiI0TZZSfzkZGWAiMAFtYDECgYAERS09jyT7rrIgdlHgl23V
+8nMClhH1h2yvg5xciFdKU2nFYB3dPdpRXTS2Ytv/0YJa52VBR4hcokmWJy1DMmBy
+48Y285GVyIIEHekJh+42FC6GV42nfCLCgSMDamVnNPCIx5XwB0d7R4S62eR8lv5Y
+/myO/V/wuixEs+9ObdwP+g==
+-----END PRIVATE KEY-----
+-----
+```
+We can check the contents using:
+``` 
+openssl req -in iseg_csr_rsa_2048.csr -noout -text
+```
+Which will give out the output now with the extensions:
+```
+Certificate Request:
+    Data:
+        Version: 0 (0x0)
+        Subject: C=CH, O=ISEG, CN=iseg.ulisboa.pt
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:eb:90:21:2b:ee:9c:b1:48:d1:10:76:cb:22:c9:
+                    6b:c7:fa:17:e6:02:8d:49:5a:80:4d:8a:c3:b7:e4:
+                    0b:a0:73:83:81:7b:0b:40:7d:7b:b9:7f:56:9a:65:
+                    4d:8e:a2:99:18:31:07:ad:29:b9:fc:41:03:19:a9:
+                    d0:ce:c4:1a:0e:24:f0:21:59:22:9f:52:c5:aa:ef:
+                    aa:ee:4c:7c:23:e1:eb:9f:f5:42:74:a2:a0:b3:8b:
+                    11:9f:7f:68:ea:52:64:55:18:b8:ae:a5:f9:dc:8f:
+                    59:ac:f3:77:97:4d:45:87:c2:ba:11:ff:cd:5b:92:
+                    29:f1:5a:ea:79:50:e8:c5:57:a4:96:12:2b:a2:64:
+                    45:f6:83:d5:81:07:c3:f4:45:5e:a2:71:d9:ce:ab:
+                    c2:7f:39:67:28:58:07:df:9f:d4:36:ec:91:cd:a5:
+                    b3:51:1b:ce:e0:bd:75:5b:ab:03:18:69:65:e2:8c:
+                    bc:ef:c4:3c:a4:cc:30:40:b8:3a:b0:07:21:63:b3:
+                    e7:99:b3:da:30:2f:2b:2b:00:55:50:45:0d:9f:e6:
+                    8f:8d:2c:d2:f8:6d:e3:4b:41:3e:8d:b6:c9:b5:51:
+                    59:79:ef:bb:b8:2b:dc:66:58:b0:4c:c5:75:3d:00:
+                    fd:ca:b0:a7:0b:ed:57:e4:6d:c5:ba:23:8a:a1:13:
+                    ed:9f
+                Exponent: 65537 (0x10001)
+        Attributes:
+        Requested Extensions:
+            X509v3 Basic Constraints:
+                CA:FALSE
+            X509v3 Subject Alternative Name:
+                DNS:*.iseg.ulisboa.pt, DNS:*.iseg.utl.ulisboa.pt
+            X509v3 Subject Key Identifier:
+                A4:D7:1C:EB:AC:F1:C0:3B:2D:24:21:42:26:0D:0D:0E:3F:AD:0D:78
+    Signature Algorithm: sha256WithRSAEncryption
+         4c:4a:10:f6:51:8d:87:c9:6f:da:99:20:ab:13:e1:df:f6:8e:
+         4e:38:fa:c3:95:5e:42:06:89:f9:96:04:7d:e2:3a:71:e9:bd:
+         8e:bf:4d:18:06:db:9e:4c:e4:46:cc:b0:27:fe:3a:e1:2c:24:
+         63:e6:41:44:c7:c6:38:ef:67:eb:ee:65:5d:21:51:fb:66:09:
+         b5:ae:b0:47:cb:a6:79:7b:e6:b5:6f:53:3c:0f:0a:bf:22:b1:
+         2c:70:db:f6:db:d1:15:c2:6b:63:6e:1a:59:eb:49:18:ce:3e:
+         6f:5f:ba:43:35:5d:70:04:32:61:f3:12:69:d9:6f:27:91:13:
+         f0:a3:34:7f:46:61:3a:5e:82:9e:5e:08:05:e5:ae:20:1c:80:
+         f7:06:73:a4:34:30:19:d2:43:61:0d:99:b6:d4:29:52:50:4e:
+         57:62:a9:83:fe:65:2c:aa:92:bb:56:a5:e8:f2:49:1e:e9:e1:
+         be:d0:27:7e:64:e5:95:44:43:a4:77:9b:c3:2a:0f:22:95:c2:
+         10:39:3f:1f:12:64:51:17:4d:40:a1:cb:e0:48:1f:48:c8:de:
+         a4:04:c3:fe:63:9b:4c:9e:67:d0:a5:36:a5:45:98:34:f0:f9:
+         a6:4e:e7:b5:14:2d:02:c2:6e:b9:40:4b:70:ed:a2:25:02:bd:
+         90:b1:b4:ef
+```
 ---
 ## Sources
 - [Tutorial on OpenSSL certificates](https://gist.github.com/Soarez/9688998)
