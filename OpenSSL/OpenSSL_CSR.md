@@ -45,7 +45,7 @@ Alternatively we can use a single line command
 openssl req -newkey rsa:2048 -keyout key_rsa_2048.pem -out csr_rsa_2048.pem
 ``` 
 For the CSR creation step we have to answer some identity questions:
-``` 
+```
 You are about to be asked to enter information that will be incorporated
 into your certificate request.
 What you are about to enter is what is called a Distinguished Name or a DN.
