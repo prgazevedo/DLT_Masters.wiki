@@ -66,3 +66,73 @@ Please enter the following 'extra' attributes
 to be sent with your certificate request
 A challenge password []:
 ``` 
+The output is a CSR:
+``` 
+-----BEGIN CERTIFICATE REQUEST-----
+MIIC/DCCAeQCAQAwgaAxCzAJBgNVBAYTAlBUMQ8wDQYDVQQIDAZMaXNib24xDzAN
+BgNVBAcMBkxpc2JvbjENMAsGA1UECgwESVNFRzEbMBkGA1UECwwSTWFuYWdlbWVu
+dCBNYXN0ZXJzMRgwFgYDVQQDDA9pc2VnLnVsaXNib2EucHQxKTAnBgkqhkiG9w0B
+CQEWGmw1MjY1NUBhbG4uaXNlZy51bGlzYm9hLnB0MIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEAvO8pUTljzYb9BE09qzbv9jcQxuq5t3RusvYNAu0AHuI8
+/BT35KhZ7ByBgUGX7ATQK2Rz16JXR4hcY8ZeOCrNL47EGPQOoWZm5ct+3ED38RDB
+CHMWDD4jbBSJgngxy5SxIJGAqe3c5hXEyhDZGsyjSj9dQRyofsiV0Lz8b4B6+Poe
++ur6iHx8sehYqCTvEVWcpOoh2kHhaRGTna8yhPCuNxNCffxSj65p0Oqv6fCDy8tN
+zv+MY+8skzB6ntZJyyJ1B3qj0sg+eERYEL6CHQYZdCMuDeK/NRTQwb9kUJpHgVFD
+j3nE94GAQE8XlT/0VN5o4p8gSfcVcDSxHNnsegVKRQIDAQABoBYwFAYJKoZIhvcN
+AQkHMQcMBWhlbGxvMA0GCSqGSIb3DQEBCwUAA4IBAQBputPw5Yu5c2EGLrLMeSfC
+gFp4D/6t/7jTDee0EKQ3w0/eYf8Qingp75ORrgO64fs90jAl0tpyQZWv3XdnThlW
+K6ACP9bsalKzoKNz7uFz1o4VLdwb8jHsda1zDvZmjMAxgOi9Fu0x44f0R7x61Jot
+EkGbtle50DyaQ3DIKT5BULgs3wt7nO1DrEHKUAMtGcMshMGQ1zXhNchoH/jVUE2d
+tsyn4Yyupgy7vBMtM7I6J2DuM/tKTDbnxQm5KGY1HOpMw7Tw6fOo2G60hFsRpqHm
+znAEHC8GKAlbJrJdzcnPnb8b9sB47Zs/dLMhysb1wXI8iQpIo3iHPn68PDczUYgL
+-----END CERTIFICATE REQUEST-----
+``` 
+- If we run the following command we can view the details of the CSR:
+``` 
+openssl req -in csr_rsa_2048.pem -text -noout
+Certificate Request:
+    Data:
+        Version: 0 (0x0)
+        Subject: C=PT, ST=Lisbon, L=Lisbon, O=ISEG, OU=Management Masters, CN=iseg.ulisboa.pt/emailAddress=l52655@aln.iseg.ulisboa.pt
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:bc:ef:29:51:39:63:cd:86:fd:04:4d:3d:ab:36:
+                    ef:f6:37:10:c6:ea:b9:b7:74:6e:b2:f6:0d:02:ed:
+                    00:1e:e2:3c:fc:14:f7:e4:a8:59:ec:1c:81:81:41:
+                    97:ec:04:d0:2b:64:73:d7:a2:57:47:88:5c:63:c6:
+                    5e:38:2a:cd:2f:8e:c4:18:f4:0e:a1:66:66:e5:cb:
+                    7e:dc:40:f7:f1:10:c1:08:73:16:0c:3e:23:6c:14:
+                    89:82:78:31:cb:94:b1:20:91:80:a9:ed:dc:e6:15:
+                    c4:ca:10:d9:1a:cc:a3:4a:3f:5d:41:1c:a8:7e:c8:
+                    95:d0:bc:fc:6f:80:7a:f8:fa:1e:fa:ea:fa:88:7c:
+                    7c:b1:e8:58:a8:24:ef:11:55:9c:a4:ea:21:da:41:
+                    e1:69:11:93:9d:af:32:84:f0:ae:37:13:42:7d:fc:
+                    52:8f:ae:69:d0:ea:af:e9:f0:83:cb:cb:4d:ce:ff:
+                    8c:63:ef:2c:93:30:7a:9e:d6:49:cb:22:75:07:7a:
+                    a3:d2:c8:3e:78:44:58:10:be:82:1d:06:19:74:23:
+                    2e:0d:e2:bf:35:14:d0:c1:bf:64:50:9a:47:81:51:
+                    43:8f:79:c4:f7:81:80:40:4f:17:95:3f:f4:54:de:
+                    68:e2:9f:20:49:f7:15:70:34:b1:1c:d9:ec:7a:05:
+                    4a:45
+                Exponent: 65537 (0x10001)
+        Attributes:
+            challengePassword        :unable to print attribute
+    Signature Algorithm: sha256WithRSAEncryption
+         69:ba:d3:f0:e5:8b:b9:73:61:06:2e:b2:cc:79:27:c2:80:5a:
+         78:0f:fe:ad:ff:b8:d3:0d:e7:b4:10:a4:37:c3:4f:de:61:ff:
+         10:8a:78:29:ef:93:91:ae:03:ba:e1:fb:3d:d2:30:25:d2:da:
+         72:41:95:af:dd:77:67:4e:19:56:2b:a0:02:3f:d6:ec:6a:52:
+         b3:a0:a3:73:ee:e1:73:d6:8e:15:2d:dc:1b:f2:31:ec:75:ad:
+         73:0e:f6:66:8c:c0:31:80:e8:bd:16:ed:31:e3:87:f4:47:bc:
+         7a:d4:9a:2d:12:41:9b:b6:57:b9:d0:3c:9a:43:70:c8:29:3e:
+         41:50:b8:2c:df:0b:7b:9c:ed:43:ac:41:ca:50:03:2d:19:c3:
+         2c:84:c1:90:d7:35:e1:35:c8:68:1f:f8:d5:50:4d:9d:b6:cc:
+         a7:e1:8c:ae:a6:0c:bb:bc:13:2d:33:b2:3a:27:60:ee:33:fb:
+         4a:4c:36:e7:c5:09:b9:28:66:35:1c:ea:4c:c3:b4:f0:e9:f3:
+         a8:d8:6e:b4:84:5b:11:a6:a1:e6:ce:70:04:1c:2f:06:28:09:
+         5b:26:b2:5d:cd:c9:cf:9d:bf:1b:f6:c0:78:ed:9b:3f:74:b3:
+         21:ca:c6:f5:c1:72:3c:89:0a:48:a3:78:87:3e:7e:bc:3c:37:
+         33:51:88:0b
+``` 
