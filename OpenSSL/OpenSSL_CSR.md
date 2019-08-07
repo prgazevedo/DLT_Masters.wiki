@@ -176,3 +176,6 @@ Certificate Request:
          21:ca:c6:f5:c1:72:3c:89:0a:48:a3:78:87:3e:7e:bc:3c:37:
          33:51:88:0b
 ``` 
+---
+## Sources
+- [Tutorial on OpenSSL certificates](https://gist.github.com/Soarez/9688998)
