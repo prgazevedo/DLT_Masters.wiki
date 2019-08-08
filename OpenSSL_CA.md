@@ -1,8 +1,11 @@
-A Certificate Authority must have a key so we generate it:
+A Certificate Authority must have a key to sign a Certificate so we need to generate it:
 ```
 openssl genrsa -out ca.key 2048
 ```
-And we create a self signed certificate for the CA:
+ - CA signs a self signed certificate
+Using OpenSSL a CA can create a self signed X.509 certificate using
+the information prompted to the user, with the public key that is extracted from the
+specified private key which is also used to generate the signature:
 ```
 openssl req -new -x509 -key ca.key -out ca.crt
 
@@ -73,4 +76,69 @@ Certificate:
          38:c8:d9:07:30:bc:fa:00:1c:c0:bd:64:e3:ed:db:45:f3:f0:
          86:88:91:2c:c7:8e:cd:79:96:9e:b6:dc:bb:17:38:e8:79:18:
          41:df:70:89
+```
+## CA Signs a certificate after receiving a CSR
+```
+openssl x509 -req -in  extended_iseg_csr_rsa_2048.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out extended_iseg_csr_rsa_2048.crt
+Signature ok
+subject=/C=CH/O=ISEG/CN=iseg.ulisboa.pt
+Getting CA Private Key
+```
+- This command has both created a certificate ( ca.srl ) and a unique serial number that is assigned by the CA. This is unique for each certificate given and is stored bu OpenSSL in file. To view the serial:
+```
+more ca.srl
+87BC6F994A7FED54
+```
+It is possible to view the signed certificate as follows:
+```
+openssl x509 -in extended_iseg_csr_rsa_2048.crt -noout -text
+Certificate:
+    Data:
+        Version: 1 (0x0)
+        Serial Number: 9780815194912451924 (0x87bc6f994a7fed54)
+    Signature Algorithm: sha1WithRSAEncryption
+        Issuer: C=PT, ST=Lisbon, L=Lisbon, O=Iseg_CA, OU=Iseg_CA, CN=Iseg_CA.com/emailAddress=info@Iseg_CA.com
+        Validity
+            Not Before: Aug  8 10:06:43 2019 GMT
+            Not After : Sep  7 10:06:43 2019 GMT
+        Subject: C=CH, O=ISEG, CN=iseg.ulisboa.pt
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:b6:e0:71:2d:31:50:cd:89:f8:2e:d6:b9:fc:9d:
+                    42:25:22:d1:67:58:af:ff:c4:18:b5:f5:96:be:92:
+                    eb:83:b4:6c:de:4e:90:83:a8:82:35:5c:de:47:14:
+                    0d:de:a6:5a:a1:38:70:f8:d8:06:db:85:04:8d:cd:
+                    52:03:ae:47:92:41:41:dd:8c:87:0f:f0:f7:92:02:
+                    34:13:12:ed:6a:fb:a8:e0:e6:5e:c3:f4:f4:c4:75:
+                    03:f1:9a:f9:6b:a6:ae:3a:54:67:d6:0b:c1:cc:f4:
+                    24:5f:5b:b1:72:a4:e9:95:8f:ff:8e:a5:c3:ac:e7:
+                    81:a0:b0:f3:ec:8b:3a:be:05:64:96:c9:6c:f0:c3:
+                    da:d2:9a:cc:02:a5:61:d9:14:67:55:97:7c:74:0a:
+                    5a:3e:06:6b:30:4d:ff:5a:c5:2a:58:c5:77:0f:78:
+                    0b:8f:da:02:5e:6b:98:bb:44:de:3c:4c:1e:65:09:
+                    76:fc:9d:93:c3:c2:f4:7a:45:5a:c5:1e:dd:4e:fb:
+                    f9:60:91:e1:d5:bf:3f:9a:18:92:fd:b2:a0:ed:34:
+                    da:27:d2:fd:10:fa:5a:be:59:4b:04:5b:51:eb:21:
+                    60:22:13:ef:f9:86:36:5f:32:1c:19:a0:a1:fd:bf:
+                    db:28:14:e9:24:e2:81:97:d9:bb:a2:76:71:d0:84:
+                    90:4d
+                Exponent: 65537 (0x10001)
+    Signature Algorithm: sha1WithRSAEncryption
+         cd:cf:01:e7:f9:cc:0a:05:47:49:76:ef:5a:ac:3d:a4:3d:d9:
+         5d:24:13:87:84:70:eb:0a:2a:50:ba:dd:e2:b8:67:8d:76:e3:
+         32:17:08:a0:23:34:47:b4:a0:69:ff:78:a9:d6:d2:a9:84:e3:
+         27:39:ad:2d:5b:ea:9e:83:78:54:fb:76:35:37:f7:cc:04:c0:
+         d4:27:e8:80:08:6a:f0:8c:11:e9:95:85:3f:32:0b:5f:2b:c4:
+         86:05:1d:58:fb:b8:66:6b:8e:dc:f3:71:ba:34:f1:d9:b4:4c:
+         af:46:98:15:b6:96:35:a5:27:2b:75:8e:44:3f:05:d0:db:81:
+         6d:61:84:0f:07:a6:6c:1c:e5:41:c6:2b:3e:02:66:ef:43:95:
+         99:76:8d:b2:81:ae:79:f8:fd:fb:29:d1:02:f9:e9:1b:ee:c9:
+         64:19:47:98:02:8b:6c:ab:81:87:c1:41:23:1c:b8:26:03:c5:
+         3f:d1:a9:04:13:72:38:91:9a:aa:75:1d:15:00:b4:67:ab:b4:
+         20:d2:19:10:fd:a6:7a:96:82:29:4f:39:b3:ff:da:2b:cf:de:
+         92:4f:f0:f2:45:32:9b:da:f1:5b:ea:2b:f2:e6:5e:58:f2:5a:
+         2d:c0:2f:cd:83:5e:00:40:77:d9:4e:26:c7:5d:56:1f:8a:b6:
+         45:95:bc:35
 ```
