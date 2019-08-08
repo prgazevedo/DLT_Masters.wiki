@@ -281,17 +281,6 @@ CA specific structure files:
 - [serial](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CA_files/serial)
 - [/newcerts/01.pem](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CA_files/newcerts/01.pem)
 
-
-
-extended_iseg_csr_rsa_2048.crt
-extended_iseg_csr_rsa_2048.csr
-index.txt
-index.txt.attr
-index.txt.old
-newcerts
-serial
-serial.old
-
 ### Sources
 - [Setup our own CA](https://www.tech-jungle.com/setup-your-own-tls-certificate-authority-in-lieu-of-self-signed-certificates/)
 - [OpenSSL tutorial](https://gist.github.com/Soarez/9688998)
