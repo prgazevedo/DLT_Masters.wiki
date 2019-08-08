@@ -270,6 +270,28 @@ Certificate:
          c4:ae:00:6e:87:c8:95:96:60:30:1a:0f:2b:fa:ae:da:84:09:
 ```
 ---
+### Files
+- [ca.cnf](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CA_files/ca.cnf)
+- [ca.crt](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CA_files/ca.crt)
+- [ca.key](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CA_files/ca.key)
+- [extended_iseg_csr_rsa_2048.crt](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CA_files/extended_iseg_csr_rsa_2048.crt)
+- [extended_iseg_csr_rsa_2048.csr](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CA_files/extended_iseg_csr_rsa_2048.csr)
+CA specific structure files:
+- [index.txt](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CA_files/index.txt)
+- [serial](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CA_files/serial)
+- [/newcerts/01.pem](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CA_files/newcerts/01.pem)
+
+
+
+extended_iseg_csr_rsa_2048.crt
+extended_iseg_csr_rsa_2048.csr
+index.txt
+index.txt.attr
+index.txt.old
+newcerts
+serial
+serial.old
+
 ### Sources
 - [Setup our own CA](https://www.tech-jungle.com/setup-your-own-tls-certificate-authority-in-lieu-of-self-signed-certificates/)
 - [OpenSSL tutorial](https://gist.github.com/Soarez/9688998)
