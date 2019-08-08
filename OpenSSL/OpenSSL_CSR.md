@@ -306,11 +306,11 @@ Certificate Request:
 ```
 ---
 ## Files
-- [basic_csr_rsa_2048.csr](basic_csr_rsa_2048.csr
-- [extended_iseg_csr_rsa_2048.csr]extended_iseg_csr_rsa_2048.csr
-- [iseg.conf]iseg.conf
-- [key_rsa_2048.key]key_rsa_2048.key
-- [key_rsa_2048.pub]key_rsa_2048.pub
+- [basic_csr_rsa_2048.csr](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/basic_csr_rsa_2048.csr)
+- [extended_iseg_csr_rsa_2048.csr](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/extended_iseg_csr_rsa_2048.csr)
+- [iseg.conf](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/iseg.conf)
+- [key_rsa_2048.key](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/key_rsa_2048.key)
+- [key_rsa_2048.pub](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/key_rsa_2048.pub)
 
 ## Sources
 - [Tutorial on OpenSSL certificates](https://gist.github.com/Soarez/9688998)
