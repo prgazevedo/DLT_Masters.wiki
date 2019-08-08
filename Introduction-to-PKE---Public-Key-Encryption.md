@@ -1,2 +1,2 @@
 
-![Public Key Encryption](https://en.wikipedia.org/wiki/Public-key_cryptography#/media/File:Public_key_encryption.svg)
+![Public Key Encryption](https://upload.wikimedia.org/wikipedia/commons/f/f9/Public_key_encryption.svg)
