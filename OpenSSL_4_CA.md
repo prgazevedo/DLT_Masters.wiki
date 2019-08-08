@@ -203,18 +203,24 @@ echo '01' > serial
 Now we are ready to use the "openssl ca" command as follows - takes input the CSR and outputs the CRT using the CNF (that refers to the ca.key and ca.crt)
 ```
 openssl ca -config ca.cnf -out extended_iseg_csr_rsa_2048.crt -infiles extended_iseg_csr_rsa_2048.csr
-```
-The result is:
-```
 Using configuration from ca.cnf
 Check that the request matches the signature
 Signature ok
 The Subject's Distinguished Name is as follows
 countryName           :PRINTABLE:'PT'
+stateOrProvinceName   :ASN.1 12:'Lisboa'
+localityName          :ASN.1 12:'Lisboa'
 organizationName      :ASN.1 12:'ISEG'
 commonName            :ASN.1 12:'iseg.ulisboa.pt'
-The stateOrProvinceName field needed to be supplied and was missing
+Certificate is to be certified until Aug  7 21:52:37 2020 GMT (365 days)
+Sign the certificate? [y/n]:y
+
+
+1 out of 1 certificate requests certified, commit? [y/n]y
+Write out database with 1 new entries
+Data Base Updated
 ```
 ---
 ### Sources
 - [Setup our own CA](https://www.tech-jungle.com/setup-your-own-tls-certificate-authority-in-lieu-of-self-signed-certificates/)
+- [OpenSSL tutorial](https://gist.github.com/Soarez/9688998)
