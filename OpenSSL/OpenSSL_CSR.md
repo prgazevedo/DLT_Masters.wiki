@@ -245,6 +245,7 @@ DNS.2 = *.iseg.utl.ulisboa.pt
 We can now use the following command to generate the CSR with the defined extensions
 ```
 openssl req -new -key key_rsa_2048.key  -out extended_iseg_csr_rsa_2048.csr -config iseg.conf
+```
 We can check the contents using:
 ``` 
 openssl req -in extended_iseg_csr_rsa_2048.csr -noout -text
@@ -304,6 +305,13 @@ Certificate Request:
          90:b1:b4:ef
 ```
 ---
+## Files
+- [basic_csr_rsa_2048.csr](basic_csr_rsa_2048.csr
+- [extended_iseg_csr_rsa_2048.csr]extended_iseg_csr_rsa_2048.csr
+- [iseg.conf]iseg.conf
+- [key_rsa_2048.key]key_rsa_2048.key
+- [key_rsa_2048.pub]key_rsa_2048.pub
+
 ## Sources
 - [Tutorial on OpenSSL certificates](https://gist.github.com/Soarez/9688998)
 - [OpenSSL man pages](https://linux.die.net/man/1/req)
