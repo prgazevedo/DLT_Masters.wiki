@@ -200,10 +200,76 @@ touch index.txt
 ```
 echo '01' > serial
 ```
-Now we are ready to use the "openssl ca" command as follows:
+Now we are ready to use the "openssl ca" command as follows - takes input the CSR and outputs the CRT using the CNF (that refers to the ca.key and ca.crt)
 ```
-TODO
+openssl ca -config ca.cnf -out extended_iseg_csr_rsa_2048.crt -infiles extended_iseg_csr_rsa_2048.csr
+Using configuration from ca.cnf
+Check that the request matches the signature
+Signature ok
+The Subject's Distinguished Name is as follows
+countryName           :PRINTABLE:'PT'
+stateOrProvinceName   :ASN.1 12:'Lisboa'
+localityName          :ASN.1 12:'Lisboa'
+organizationName      :ASN.1 12:'ISEG'
+commonName            :ASN.1 12:'iseg.ulisboa.pt'
+Certificate is to be certified until Aug  7 21:52:37 2020 GMT (365 days)
+Sign the certificate? [y/n]:y
+
+
+1 out of 1 certificate requests certified, commit? [y/n]y
+Write out database with 1 new entries
+Data Base Updated
+```
+- The index.txt file now shows the new entry and the serial increases by 1:
+```
+more index.txt
+V       200807215237Z           01      unknown /C=PT/ST=Lisboa/O=ISEG/CN=iseg.ulisboa.pt
+```
+- And a new certificate "01.pem" is stored in the folder we defined in the config file: /newcert. 
+```
+Certificate:
+    Data:
+        Version: 1 (0x0)
+        Serial Number: 1 (0x1)
+    Signature Algorithm: sha1WithRSAEncryption
+        Issuer: C=PT, ST=Lisbon, L=Lisbon, O=Iseg_CA, OU=Iseg_CA, CN=Iseg_CA.com/emailAddress=info@Iseg_CA.com
+        Validity
+            Not Before: Aug  8 21:52:37 2019 GMT
+            Not After : Aug  7 21:52:37 2020 GMT
+        Subject: C=PT, ST=Lisboa, O=ISEG, CN=iseg.ulisboa.pt
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:af:30:d5:53:c5:f5:09:4b:58:b9:04:6d:da:69:
+                    4b:35:53:2a:45:62:18:06:29:f1:cc:70:2f:4b:17:
+                    29:14:a9:f8:c8:95:58:02:84:9c:02:14:d0:3d:37:
+                    f1:07:72:93:56:6f:6d:45:89:23:c0:62:32:48:87:
+                    b1:86:cb:e1:7c:5e:cb:5e:81:13:dd:1d:7b:3b:88:
+                    61:86:48:60:6d:ef:0b:6c:ba:03:58:18:28:b4:38:
+                    e5:01:63:17:c8:75:6a:4b:c5:b6:b9:28:5b:5f:a5:
+                    2b:23:c0:06:1e:87:e3:0d:aa:c7:67:15:51:1a:62:
+                    e2:c7:e0:0f:b9:aa:5d:9f:95:30:4f:0c:b6:96:00:
+                    4d:ae:8d:ff:69:33:04:88:c9:03:1d:4e:44:84:32:
+                    83:be:e4:29:76:b4:71:ff:02:f8:e6:aa:5a:37:99:
+                    64:13:96:db:47:33:e4:ac:62:b6:cd:0b:6f:65:6e:
+                    bb:55:e1:33:6c:88:be:be:78:5f:d5:01:9c:00:bd:
+                    09:87:5a:8c:01:f5:72:db:51:c3:06:42:90:7e:18:
+                    03:f4:23:71:5d:28:b3:51:b7:44:9b:3c:ab:8b:1a:
+                    5d:ca:72:a5:ad:8b:5f:70:94:11:67:c5:06:be:45:
+                    fb:93:f5:a3:40:0f:7e:10:33:4b:b2:4d:00:e4:37:
+                    81:4f
+                Exponent: 65537 (0x10001)
+    Signature Algorithm: sha1WithRSAEncryption
+         a5:39:10:ea:38:51:1d:92:8c:93:21:6e:37:13:c1:b5:14:2c:
+         1b:5e:ca:65:98:4b:70:4a:fe:fa:2e:1e:d1:cb:7d:c0:77:54:
+         80:45:41:e7:db:d7:2f:bf:2a:37:81:d1:7a:da:59:13:34:f7:
+         a4:f7:15:e5:46:b3:90:83:70:d6:65:07:ed:51:2e:fc:df:26:
+         28:99:fd:1c:1d:33:ba:e5:0b:47:36:3d:c7:15:bb:5a:c6:02:
+         7b:6e:b9:a5:66:f2:0e:e2:b1:50:e6:a5:1a:8c:01:65:16:6a:
+         c4:ae:00:6e:87:c8:95:96:60:30:1a:0f:2b:fa:ae:da:84:09:
 ```
 ---
 ### Sources
 - [Setup our own CA](https://www.tech-jungle.com/setup-your-own-tls-certificate-authority-in-lieu-of-self-signed-certificates/)
+- [OpenSSL tutorial](https://gist.github.com/Soarez/9688998)

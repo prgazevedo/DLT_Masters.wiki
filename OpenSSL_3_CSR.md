@@ -235,9 +235,11 @@ subjectKeyIdentifier = hash
 
 [ dn ]
 C = PT
+
 O = $ORGNAME
 CN = $FQDN
-
+ST = Lisboa
+L = Lisboa
 [ my_subject_alt_names  ]
 DNS.1 = *.iseg.ulisboa.pt
 DNS.2 = *.iseg.utl.ulisboa.pt
@@ -255,7 +257,7 @@ Which will give out the output now with the extensions:
 Certificate Request:
     Data:
         Version: 0 (0x0)
-        Subject: C=PT, O=ISEG, CN=iseg.ulisboa.pt
+        Subject: C=PT, ST=Lisboa, L=Lisboa, O=ISEG, CN=iseg.ulisboa.pt
         Subject Public Key Info:
             Public Key Algorithm: rsaEncryption
                 Public-Key: (2048 bit)
@@ -288,21 +290,21 @@ Certificate Request:
             X509v3 Subject Key Identifier:
                 68:8F:D0:0D:1A:BF:17:12:3F:10:8A:F0:EE:FD:47:84:E2:BF:68:A8
     Signature Algorithm: sha256WithRSAEncryption
-         08:42:46:24:7e:bf:51:ef:25:fb:f7:07:d8:81:72:ac:38:95:
-         3d:ec:4c:99:90:62:45:5b:e4:c4:c2:75:e4:e4:93:61:c2:d3:
-         84:43:d2:27:1d:5a:60:ea:42:0b:36:48:b9:8d:d5:9a:5f:f5:
-         8a:b5:e2:9c:40:7e:92:c6:24:c1:4a:60:2f:88:06:f5:c3:09:
-         fb:57:c1:b1:d7:44:85:29:6a:d9:dd:1c:8f:60:a6:80:ad:46:
-         f8:07:7a:ae:4e:fd:8a:70:dd:99:9a:64:3d:ff:df:05:61:a6:
-         4f:fe:78:0e:67:95:3d:df:58:38:cb:87:fd:0a:e2:2e:3d:a8:
-         88:a0:ad:54:13:b1:7c:b6:92:65:40:a4:34:f0:72:20:ba:e0:
-         bd:7c:73:60:60:93:ba:a1:1a:11:a5:5d:e9:95:0f:9b:07:72:
-         9c:be:a0:03:bc:96:21:1e:56:9e:ff:cf:11:8d:d4:d0:7c:0b:
-         dd:d9:8d:70:15:93:1d:8b:94:82:f6:a8:c5:1b:a3:9d:d4:b7:
-         48:db:d6:0b:ef:77:05:a9:a5:b1:c1:89:55:26:b0:e4:cf:05:
-         1d:d6:36:55:17:8f:d2:f8:27:ed:e1:4d:a9:89:89:a8:85:b1:
-         19:53:64:7d:83:0e:ba:52:13:46:ab:ab:5a:ca:a3:b1:3c:e2:
-         3d:39:e4:70
+         52:77:f4:86:06:40:c5:14:fe:f4:bc:95:33:53:03:36:c6:57:
+         bf:b0:9f:65:51:af:0b:48:f4:93:29:60:04:a8:b8:59:6a:ed:
+         39:5b:f2:07:df:d1:99:09:9a:dd:3d:71:0c:fa:5f:af:d0:6f:
+         43:eb:10:5f:d5:eb:0d:dc:9a:68:76:e6:09:c1:7c:63:a2:83:
+         39:2b:a9:3e:fb:af:a7:43:1e:99:c1:09:8a:d0:52:26:a3:49:
+         a9:15:93:c0:07:bd:1a:74:27:51:61:52:6d:bf:fe:d5:f5:f5:
+         43:02:0c:f0:ac:9f:f8:bc:d9:04:f6:67:e8:9c:6f:e9:36:4c:
+         7c:3e:98:a3:4d:9d:4b:36:96:46:f7:d0:32:6d:f1:40:49:50:
+         d2:ca:fc:68:43:41:a4:2f:a2:e2:3d:5e:d4:54:17:8e:b8:21:
+         76:67:71:92:17:42:ae:09:33:3e:71:ba:d1:59:58:8d:cf:54:
+         6a:4e:9f:dc:5d:77:65:5f:46:b5:81:de:16:3e:88:93:6a:1a:
+         90:6c:3c:bd:af:8f:f5:89:a5:3d:a1:3d:9c:8b:19:36:73:37:
+         15:0d:ff:10:5f:dd:56:c4:a4:15:42:14:27:be:0e:2b:1f:d2:
+         14:71:b6:36:9d:1b:db:7c:12:54:e4:10:48:93:e0:b0:8e:dd:
+         5a:bf:06:0d
 ```
 ---
 ## Files
