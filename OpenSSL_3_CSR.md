@@ -234,7 +234,7 @@ subjectAltName=@my_subject_alt_names
 subjectKeyIdentifier = hash
 
 [ dn ]
-C = CH
+C = PT
 O = $ORGNAME
 CN = $FQDN
 
@@ -245,6 +245,7 @@ DNS.2 = *.iseg.utl.ulisboa.pt
 We can now use the following command to generate the CSR with the defined extensions
 ```
 openssl req -new -key key_rsa_2048.key  -out extended_iseg_csr_rsa_2048.csr -config iseg.conf
+```
 We can check the contents using:
 ``` 
 openssl req -in extended_iseg_csr_rsa_2048.csr -noout -text
@@ -254,29 +255,29 @@ Which will give out the output now with the extensions:
 Certificate Request:
     Data:
         Version: 0 (0x0)
-        Subject: C=CH, O=ISEG, CN=iseg.ulisboa.pt
+        Subject: C=PT, O=ISEG, CN=iseg.ulisboa.pt
         Subject Public Key Info:
             Public Key Algorithm: rsaEncryption
                 Public-Key: (2048 bit)
                 Modulus:
-                    00:eb:90:21:2b:ee:9c:b1:48:d1:10:76:cb:22:c9:
-                    6b:c7:fa:17:e6:02:8d:49:5a:80:4d:8a:c3:b7:e4:
-                    0b:a0:73:83:81:7b:0b:40:7d:7b:b9:7f:56:9a:65:
-                    4d:8e:a2:99:18:31:07:ad:29:b9:fc:41:03:19:a9:
-                    d0:ce:c4:1a:0e:24:f0:21:59:22:9f:52:c5:aa:ef:
-                    aa:ee:4c:7c:23:e1:eb:9f:f5:42:74:a2:a0:b3:8b:
-                    11:9f:7f:68:ea:52:64:55:18:b8:ae:a5:f9:dc:8f:
-                    59:ac:f3:77:97:4d:45:87:c2:ba:11:ff:cd:5b:92:
-                    29:f1:5a:ea:79:50:e8:c5:57:a4:96:12:2b:a2:64:
-                    45:f6:83:d5:81:07:c3:f4:45:5e:a2:71:d9:ce:ab:
-                    c2:7f:39:67:28:58:07:df:9f:d4:36:ec:91:cd:a5:
-                    b3:51:1b:ce:e0:bd:75:5b:ab:03:18:69:65:e2:8c:
-                    bc:ef:c4:3c:a4:cc:30:40:b8:3a:b0:07:21:63:b3:
-                    e7:99:b3:da:30:2f:2b:2b:00:55:50:45:0d:9f:e6:
-                    8f:8d:2c:d2:f8:6d:e3:4b:41:3e:8d:b6:c9:b5:51:
-                    59:79:ef:bb:b8:2b:dc:66:58:b0:4c:c5:75:3d:00:
-                    fd:ca:b0:a7:0b:ed:57:e4:6d:c5:ba:23:8a:a1:13:
-                    ed:9f
+                    00:af:30:d5:53:c5:f5:09:4b:58:b9:04:6d:da:69:
+                    4b:35:53:2a:45:62:18:06:29:f1:cc:70:2f:4b:17:
+                    29:14:a9:f8:c8:95:58:02:84:9c:02:14:d0:3d:37:
+                    f1:07:72:93:56:6f:6d:45:89:23:c0:62:32:48:87:
+                    b1:86:cb:e1:7c:5e:cb:5e:81:13:dd:1d:7b:3b:88:
+                    61:86:48:60:6d:ef:0b:6c:ba:03:58:18:28:b4:38:
+                    e5:01:63:17:c8:75:6a:4b:c5:b6:b9:28:5b:5f:a5:
+                    2b:23:c0:06:1e:87:e3:0d:aa:c7:67:15:51:1a:62:
+                    e2:c7:e0:0f:b9:aa:5d:9f:95:30:4f:0c:b6:96:00:
+                    4d:ae:8d:ff:69:33:04:88:c9:03:1d:4e:44:84:32:
+                    83:be:e4:29:76:b4:71:ff:02:f8:e6:aa:5a:37:99:
+                    64:13:96:db:47:33:e4:ac:62:b6:cd:0b:6f:65:6e:
+                    bb:55:e1:33:6c:88:be:be:78:5f:d5:01:9c:00:bd:
+                    09:87:5a:8c:01:f5:72:db:51:c3:06:42:90:7e:18:
+                    03:f4:23:71:5d:28:b3:51:b7:44:9b:3c:ab:8b:1a:
+                    5d:ca:72:a5:ad:8b:5f:70:94:11:67:c5:06:be:45:
+                    fb:93:f5:a3:40:0f:7e:10:33:4b:b2:4d:00:e4:37:
+                    81:4f
                 Exponent: 65537 (0x10001)
         Attributes:
         Requested Extensions:
@@ -285,25 +286,32 @@ Certificate Request:
             X509v3 Subject Alternative Name:
                 DNS:*.iseg.ulisboa.pt, DNS:*.iseg.utl.ulisboa.pt
             X509v3 Subject Key Identifier:
-                A4:D7:1C:EB:AC:F1:C0:3B:2D:24:21:42:26:0D:0D:0E:3F:AD:0D:78
+                68:8F:D0:0D:1A:BF:17:12:3F:10:8A:F0:EE:FD:47:84:E2:BF:68:A8
     Signature Algorithm: sha256WithRSAEncryption
-         4c:4a:10:f6:51:8d:87:c9:6f:da:99:20:ab:13:e1:df:f6:8e:
-         4e:38:fa:c3:95:5e:42:06:89:f9:96:04:7d:e2:3a:71:e9:bd:
-         8e:bf:4d:18:06:db:9e:4c:e4:46:cc:b0:27:fe:3a:e1:2c:24:
-         63:e6:41:44:c7:c6:38:ef:67:eb:ee:65:5d:21:51:fb:66:09:
-         b5:ae:b0:47:cb:a6:79:7b:e6:b5:6f:53:3c:0f:0a:bf:22:b1:
-         2c:70:db:f6:db:d1:15:c2:6b:63:6e:1a:59:eb:49:18:ce:3e:
-         6f:5f:ba:43:35:5d:70:04:32:61:f3:12:69:d9:6f:27:91:13:
-         f0:a3:34:7f:46:61:3a:5e:82:9e:5e:08:05:e5:ae:20:1c:80:
-         f7:06:73:a4:34:30:19:d2:43:61:0d:99:b6:d4:29:52:50:4e:
-         57:62:a9:83:fe:65:2c:aa:92:bb:56:a5:e8:f2:49:1e:e9:e1:
-         be:d0:27:7e:64:e5:95:44:43:a4:77:9b:c3:2a:0f:22:95:c2:
-         10:39:3f:1f:12:64:51:17:4d:40:a1:cb:e0:48:1f:48:c8:de:
-         a4:04:c3:fe:63:9b:4c:9e:67:d0:a5:36:a5:45:98:34:f0:f9:
-         a6:4e:e7:b5:14:2d:02:c2:6e:b9:40:4b:70:ed:a2:25:02:bd:
-         90:b1:b4:ef
+         08:42:46:24:7e:bf:51:ef:25:fb:f7:07:d8:81:72:ac:38:95:
+         3d:ec:4c:99:90:62:45:5b:e4:c4:c2:75:e4:e4:93:61:c2:d3:
+         84:43:d2:27:1d:5a:60:ea:42:0b:36:48:b9:8d:d5:9a:5f:f5:
+         8a:b5:e2:9c:40:7e:92:c6:24:c1:4a:60:2f:88:06:f5:c3:09:
+         fb:57:c1:b1:d7:44:85:29:6a:d9:dd:1c:8f:60:a6:80:ad:46:
+         f8:07:7a:ae:4e:fd:8a:70:dd:99:9a:64:3d:ff:df:05:61:a6:
+         4f:fe:78:0e:67:95:3d:df:58:38:cb:87:fd:0a:e2:2e:3d:a8:
+         88:a0:ad:54:13:b1:7c:b6:92:65:40:a4:34:f0:72:20:ba:e0:
+         bd:7c:73:60:60:93:ba:a1:1a:11:a5:5d:e9:95:0f:9b:07:72:
+         9c:be:a0:03:bc:96:21:1e:56:9e:ff:cf:11:8d:d4:d0:7c:0b:
+         dd:d9:8d:70:15:93:1d:8b:94:82:f6:a8:c5:1b:a3:9d:d4:b7:
+         48:db:d6:0b:ef:77:05:a9:a5:b1:c1:89:55:26:b0:e4:cf:05:
+         1d:d6:36:55:17:8f:d2:f8:27:ed:e1:4d:a9:89:89:a8:85:b1:
+         19:53:64:7d:83:0e:ba:52:13:46:ab:ab:5a:ca:a3:b1:3c:e2:
+         3d:39:e4:70
 ```
 ---
+## Files
+- [basic_csr_rsa_2048.csr](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CSR_files/basic_csr_rsa_2048.csr)
+- [extended_iseg_csr_rsa_2048.csr](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CSR_files/extended_iseg_csr_rsa_2048.csr)
+- [iseg.conf](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CSR_files/iseg.conf)
+- [key_rsa_2048.key](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CSR_files/key_rsa_2048.key)
+- [key_rsa_2048.pub](https://raw.githubusercontent.com/wiki/prgazevedo/DLT_Masters/OpenSSL/CSR_files/key_rsa_2048.pub)
+
 ## Sources
 - [Tutorial on OpenSSL certificates](https://gist.github.com/Soarez/9688998)
 - [OpenSSL man pages](https://linux.die.net/man/1/req)
