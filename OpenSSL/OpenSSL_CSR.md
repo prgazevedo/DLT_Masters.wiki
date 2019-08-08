@@ -25,9 +25,9 @@ In order for a subscriber to get an SSL certificate from a certificate authority
 - We can use **openssl req** to generate PKCS#10 certificate request. It can additionally create self signed certificates for use as root CAs.
 Let's start by creating a new private key with modulus 2048 in order to fulfill the NIST recommendations (see : [Encoding Recommendations](https://github.com/prgazevedo/DLT_Masters/wiki/Enc_Sec_Rec))
 ``` 
-openssl genrsa -out key_rsa_2048.pem 2048
+openssl genrsa -out key_rsa_2048.key 2048
 ``` 
-with result:
+with a example result:
 ``` 
 -----BEGIN RSA PRIVATE KEY-----
 MIIEowIBAAKCAQEAvO8pUTljzYb9BE09qzbv9jcQxuq5t3RusvYNAu0AHuI8/BT3
@@ -59,7 +59,7 @@ p09pfFHdrDyOiv1TdbLKrMhahhT5fQILYN93PxLcHV0Psa3mlRBf
 ``` 
 - As always we can get the public key from the private key data with:
 ``` 
-openssl rsa -in key_rsa_2048.pem -pubout > key_rsa_2048.pub
+openssl rsa -in key_rsa_2048.key -pubout > key_rsa_2048.pub
 writing RSA key
 -----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvO8pUTljzYb9BE09qzbv
@@ -98,12 +98,12 @@ Exponent: 65537 (0x10001)
 ``` 
 - The next step is to create the request CSR:
 ``` 
-openssl req -new -key key_rsa_2048.pem -out csr_rsa_2048.pem
+openssl req -new -key key_rsa_2048.key -out basic_csr_rsa_2048.csr
 ``` 
 Alternatively we can use a single line command
 ** note: ** if we use -nodes option indicates that the key shouldn’t be password protected.
 ``` 
-openssl req -newkey rsa:2048 -keyout key_rsa_2048.pem -out csr_rsa_2048.pem
+openssl req -newkey rsa:2048 -keyout key_rsa_2048.key -out basic_csr_rsa_2048.csr
 ``` 
 For the CSR creation step we have to answer some identity questions:
 ```
@@ -149,7 +149,7 @@ znAEHC8GKAlbJrJdzcnPnb8b9sB47Zs/dLMhysb1wXI8iQpIo3iHPn68PDczUYgL
 ``` 
 - If we run the following command we can view the details of the CSR:
 ``` 
-openssl req -in csr_rsa_2048.pem -text -noout
+openssl req -in basic_csr_rsa_2048.csr -text -noout
 Certificate Request:
     Data:
         Version: 0 (0x0)
@@ -197,9 +197,9 @@ Certificate Request:
          33:51:88:0b
 ``` 
 ## Use of extended attributes.
-Introduced in version 3. A CA can use extensions to issue a certificate only for a specific purpose ( e.g only for http servers). Extensions can be critical or non-critical. Non-critical can be ignored, but critical must be enforced or the whole certificate must be rejected if the system does not implement a critical extension.
+Introduced in version 3 of the X.509 specification in this a CA can use extensions to issue a certificate only for a specific purpose ( e.g only for http servers). Extensions can be critical or non-critical. Non-critical can be ignored, but critical must be enforced or the whole certificate must be rejected if the system does not implement the critical extension.
 
-In order to generate extended attributes for CSR using openssl we must use a config file iseg.conf as follows:
+In order to generate extended attributes for CSR using openssl we must use a config file (e.g. iseg.conf) as follows:
 ```
 # OpenSSL configuration file for creating a CSR for a server certificate
 # Adapt at least the FQDN and ORGNAME lines, and then run
@@ -244,47 +244,10 @@ DNS.2 = *.iseg.utl.ulisboa.pt
 ```
 We can now use the following command to generate the CSR with the defined extensions
 ```
-openssl req -new -out iseg_csr_rsa_2048.csr -config iseg.conf
-```
-The result is:
-```
-Generating a 2048 bit RSA private key
-................+++
-....+++
-writing new private key to stdout
------BEGIN PRIVATE KEY-----
-MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDAZJFtFDny0/z9
-mLcLLKGRHu4GGC4CiQ51afqSMXUwey6YvY7fc8uBN1/ubn7yCUd2P8reOwpdQovg
-AKdU5Ok+u2XIq7vIsZSpDF1jsYCU2eUYAfs3J1Pr4GNR+wAF0UwdI8vtMD1M4c4y
-S8nhVrJW0Aq/50/B/DQCX308YOnAahGJjEhkP8UQmZJkO3VGJvkQKUCRFOrFUp8v
-+ZHZez5rAlGMh4aTrZagW9KOKXhgjRxeUOtcmsxDZZ3gSN5UcJUcFCLxnCVUbRzV
-VtqEB0Ve9gieiF0haxkz7A0jbJKPSQzBBMbJ8z21/3pLBx5Jjhnv8wKbXbBOGWhc
-+9enyXD7AgMBAAECggEAdmQsnYwp0MUk1MWKNkUjs1LuNC/i+Epw7E3oFNh8ffX/
-iZx0dAskuwJhdS7nzXdqU1kUNMbuLM+Lla+xSOuIoMLe8qrDZs/oZFKokXWkY3Tm
-pmxps9nuqaMuWz9zFyFhjjj9/5qEzm/R3F+I/rLEEen6A3eLPBs/wgoS3fnhPja0
-XQbdF+ZG7DvopO4erF9uyhXyaqhcsfQW9Rq1ohU93MTHbkXkIwlC7OGbYXYMlWw7
-3r12tEHUhzakeQxR4ngjbam9juV/I+yMWJAJ6Wd2I9mNuDvEa8HQYoolcwMYKtdK
-P40k6brgGZnAMcVdhjST8/bNjLHcIP7YmkgzLeQ1CQKBgQD48LkIdtiGyNbEGIRw
-742wjHtyJBpukxRDPxtGyxnPpLwRQEAH/rC/Ky2SRR7BAoGBVSdBsmB/Tz0qEMX2
-CtcQl24erxRLttuSvpiIM2kqaHbuv46kSJzPteIECvJQ5IjiCU1UmFH5WnXcDZ3l
-CNih7qEpig5VF9ywZwYVxLn3pwKBgQDF2VE6KKHVoj5QyC1xnmKfFQ0j/xShI23h
-F0SqaFrek/uwUsvhoINBngTbAyMkbP07e5EcH6vQKYq2OR7vvBt4YefuQSCg4FSH
-coyQhttqSGqp9fht5s0bAVcApuzDXY1iTMXb5EbyBhJmzsP4Qq6wNh2nM9vAYKP8
-qx7tG8TmjQKBgA9qCGsHwNyHrxSxV/IOQz29VR96MNDL9qM7UxsNFGoRDzwaOFzG
-XndX2xiFgyP8Xbx+Y1HkE6mOZIEoTLmxbiOu3Li1qpINnob1mkhEtqxTj5m07sYp
-YNxTrM0HSH3NyNQGM22biOfhvA6GIVK/O3q7ZetGiyClu5qIpo3Ogp1dAoGAfA1a
-xOCdOFpWQEiDVe49YAnPB3b09GRGjRAN2ds8vrqC4XfIplwCcK4n1TsOWdSMozND
-NSMWk5q4grEmGKMVhlG9HsJvNu/xkEvenvAvu2BUoOS9NAu3JuucJaiEY6rQ74W7
-ubhUU4RDHXsfnRYSeiI0TZZSfzkZGWAiMAFtYDECgYAERS09jyT7rrIgdlHgl23V
-8nMClhH1h2yvg5xciFdKU2nFYB3dPdpRXTS2Ytv/0YJa52VBR4hcokmWJy1DMmBy
-48Y285GVyIIEHekJh+42FC6GV42nfCLCgSMDamVnNPCIx5XwB0d7R4S62eR8lv5Y
-/myO/V/wuixEs+9ObdwP+g==
------END PRIVATE KEY-----
------
-```
+openssl req -new -key key_rsa_2048.key  -out extended_iseg_csr_rsa_2048.csr -config iseg.conf
 We can check the contents using:
 ``` 
-openssl req -in iseg_csr_rsa_2048.csr -noout -text
+openssl req -in extended_iseg_csr_rsa_2048.csr -noout -text
 ```
 Which will give out the output now with the extensions:
 ```
@@ -343,3 +306,4 @@ Certificate Request:
 ---
 ## Sources
 - [Tutorial on OpenSSL certificates](https://gist.github.com/Soarez/9688998)
+- [OpenSSL man pages](https://linux.die.net/man/1/req)
