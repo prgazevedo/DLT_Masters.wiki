@@ -142,3 +142,6 @@ Certificate:
          2d:c0:2f:cd:83:5e:00:40:77:d9:4e:26:c7:5d:56:1f:8a:b6:
          45:95:bc:35
 ```
+---
+### Sources
+- [Setup our own CA](https://www.tech-jungle.com/setup-your-own-tls-certificate-authority-in-lieu-of-self-signed-certificates/)
