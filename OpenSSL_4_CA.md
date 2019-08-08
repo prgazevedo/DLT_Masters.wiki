@@ -142,6 +142,68 @@ Certificate:
          2d:c0:2f:cd:83:5e:00:40:77:d9:4e:26:c7:5d:56:1f:8a:b6:
          45:95:bc:35
 ```
+## CA signs using a configuration file 
+In order to have a complete certificate it is better to use a configuration file and directory structure with openSSL.
+- First we need to create a new dirrectory where the certificates are to be stored:
+```
+$ mkdir newcerts 
+```
+- Next create:
+-- The configuration file (e.g. ca.conf) with the following content:
+```
+# we use 'ca' as the default section because we're usign the ca command
+[ ca ]
+default_ca = my_ca
+
+[ my_ca ]
+#  a text file containing the next serial number to use in hex. Mandatory.
+#  This file must be present and contain a valid serial number.
+serial = ./serial
+
+# the text database file to use. Mandatory. This file must be present though
+# initially it will be empty.
+database = ./index.txt
+
+# specifies the directory where new certificates will be placed. Mandatory.
+new_certs_dir = ./newcerts
+
+# the file containing the CA certificate. Mandatory
+certificate = ./ca.crt
+
+# the file contaning the CA private key. Mandatory
+private_key = ./ca.key
+
+# the message digest algorithm. Remember to not use MD5
+default_md = sha1
+
+# for how many days will the signed certificate be valid
+default_days = 365
+
+# a section with a set of variables corresponding to DN fields
+policy = my_policy
+
+[ my_policy ]
+# if the value is "match" then the field value must match the same field in the
+# CA certificate. If the value is "supplied" then it must be present.
+# Optional means it may be present. Any fields not mentioned are silently
+# deleted.
+countryName = match
+stateOrProvinceName = supplied
+organizationName = supplied
+commonName = supplied
+```
+-- Next we need to create a text database file for the certificates called index.txt:
+```
+touch index.txt
+```
+-- And a file to store a serial counter of the created certificates called serial:
+```
+echo '01' > serial
+```
+Now we are ready to use the "openssl ca" command as follows:
+```
+TODO
+```
 ---
 ### Sources
 - [Setup our own CA](https://www.tech-jungle.com/setup-your-own-tls-certificate-authority-in-lieu-of-self-signed-certificates/)
