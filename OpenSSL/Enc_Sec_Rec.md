@@ -14,6 +14,7 @@
 -  [Is 1024 bit rsa secure] (https://stackoverflow.com/questions/1904516/is-1024-bit-rsa-secure)
 -  [NIST recommendations on key lengths] (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r4.pdf)
 -  [Alternative analysis of key lengths] (https://www.keylength.com/en/4/)
+-  [Explanation on the Math of RSA] (https://math.stackexchange.com/questions/20157/rsa-in-plain-english)
 
 
 
