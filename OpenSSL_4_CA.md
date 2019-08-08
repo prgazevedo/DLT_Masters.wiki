@@ -200,9 +200,20 @@ touch index.txt
 ```
 echo '01' > serial
 ```
-Now we are ready to use the "openssl ca" command as follows:
+Now we are ready to use the "openssl ca" command as follows - takes input the CSR and outputs the CRT using the CNF (that refers to the ca.key and ca.crt)
 ```
-TODO
+openssl ca -config ca.cnf -out extended_iseg_csr_rsa_2048.crt -infiles extended_iseg_csr_rsa_2048.csr
+```
+The result is:
+```
+Using configuration from ca.cnf
+Check that the request matches the signature
+Signature ok
+The Subject's Distinguished Name is as follows
+countryName           :PRINTABLE:'PT'
+organizationName      :ASN.1 12:'ISEG'
+commonName            :ASN.1 12:'iseg.ulisboa.pt'
+The stateOrProvinceName field needed to be supplied and was missing
 ```
 ---
 ### Sources
